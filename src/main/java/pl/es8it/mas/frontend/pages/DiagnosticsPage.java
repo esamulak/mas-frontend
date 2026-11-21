@@ -5,9 +5,9 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.Route;
 
 @Route("")
-public class MainPage extends VerticalLayout {
+public class DiagnosticsPage extends VerticalLayout {
 
-    public MainPage() {
+    public DiagnosticsPage() {
         add(new H1("MAS"));
     }
 }
