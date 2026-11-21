@@ -10,7 +10,6 @@ Web frontend (UI) for the MAS application.
 - Gradle
 - Spring Boot 4.1.1
 - Vaadin 25.3.0 (Flow, Aura theme)
-- JUnit Platform
 
 ## Project structure
 
@@ -19,7 +18,6 @@ src/main/java/pl/es8it/mas/frontend/
 ├── Application.java                          # Spring Boot entry point, app shell config
 └── pages/                                    # Vaadin views (@Route)
 src/main/resources/application.yaml           # application configuration
-src/test/java/pl/es8it/mas/frontend/          # tests
 ```
 
 ## Code style
