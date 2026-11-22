@@ -44,3 +44,4 @@ target/
 vite.generated.ts
 pnpmfile.js
 .npmrc
+.claude/launch.json
