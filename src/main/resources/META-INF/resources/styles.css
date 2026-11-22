@@ -1,0 +1,24 @@
+:root {
+    --aura-accent-color-light: var(--aura-green);
+    --aura-accent-color-dark: var(--aura-green);
+    --aura-background-color-light: oklch(0.95 0.04 155);
+    --aura-background-color-dark: oklch(0.2 0.04 155);
+}
+
+.application-name-band {
+    padding: var(--vaadin-padding-m);
+    background: var(--aura-accent-color);
+    color: var(--aura-accent-contrast-color);
+    box-sizing: border-box;
+}
+
+.application-name-band h1 {
+    margin: 0;
+    color: inherit;
+}
+
+.error-popup {
+    --vaadin-overlay-background: var(--aura-green);
+    --vaadin-text-color: var(--aura-accent-contrast-color);
+    color: var(--aura-accent-contrast-color);
+}
