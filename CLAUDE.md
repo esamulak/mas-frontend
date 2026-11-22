@@ -16,6 +16,8 @@ Web frontend (UI) for the MAS application.
 ```
 src/main/java/pl/es8it/mas/frontend/
 ├── Application.java                          # Spring Boot entry point, app shell config
+├── client/                                   # REST clients of MAS services (contract DTOs)
+├── layouts/                                  # Vaadin router layouts shared by views
 └── pages/                                    # Vaadin views (@Route)
 src/main/resources/application.yaml           # application configuration
 ```
@@ -28,6 +30,8 @@ src/main/resources/application.yaml           # application configuration
 - Do not concatenate strings with `+`.
 - Do not hard-code values that a contract or configuration provides.
 - Prefer the simplest solution that works.
+- Style components with CSS classes defined in `src/main/resources/META-INF/resources/styles.css`; use Aura variables (e.g. `--aura-accent-color`) for colors.
+- Views use `MainLayout` (`@Route(value = ..., layout = MainLayout.class)`).
 
 ## Key commands
 

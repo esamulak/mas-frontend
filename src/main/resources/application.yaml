@@ -3,3 +3,6 @@ vaadin:
 spring:
   application:
     name: mas-frontend
+mas:
+  diagnostics-service:
+    url: ${DIAGNOSTICS_SERVICE_URL}
