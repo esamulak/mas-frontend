@@ -31,7 +31,7 @@ public class DiagnosticsPage extends VerticalLayout {
 
     private void showIgnition() {
         try {
-            ignitionStatus.setText(diagnosticsClient.getIgnition().getStatus().getValue());
+            ignitionStatus.setText(diagnosticsClient.getIgnitionStatus().getStatus().getValue());
         } catch (RestClientResponseException exception) {
             showError(exception.getResponseBodyAs(ErrorResponseDTO.class).getErrorMessage());
         } catch (ResourceAccessException exception) {
