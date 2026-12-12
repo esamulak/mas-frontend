@@ -20,6 +20,11 @@ src/main/java/pl/es8it/mas/frontend/
 ├── layouts/                                  # Vaadin router layouts shared by views
 └── pages/                                    # Vaadin views (@Route)
 src/main/resources/application.yaml           # application configuration
+test/                                         # local testing only, never in the jar or image
+└── mocks/
+    ├── nginx.conf                            # config of the shared mock of all MAS services
+    └── responses/
+        └── <api path>.json                   # GET <api path> response
 ```
 
 ## Code style
@@ -32,12 +37,18 @@ src/main/resources/application.yaml           # application configuration
 - Prefer the simplest solution that works.
 - Style components with CSS classes defined in `src/main/resources/META-INF/resources/styles.css`; use Aura variables (e.g. `--aura-accent-color`) for colors.
 - Views use `MainLayout` (`@Route(value = ..., layout = MainLayout.class)`).
+- Run the local environment from `docker-compose.yml` on minimal `-alpine` images, each with `mem_limit`, a healthcheck and env vars with defaults.
+- Build the image from the prebuilt production `bootJar` in the root `Dockerfile`.
+- Keep `docker-compose.yml` independent of other projects: point every `*_SERVICE_URL` at the single `mas-backend-mock` service (`nginx:alpine` serving `test/mocks/responses`).
+- Add a contract-compliant `test/mocks/responses/<api path>.json` for every endpoint the frontend uses.
 
 ## Key commands
 
 ```bash
 ./gradlew build
 ./gradlew bootRun
+./gradlew bootJar -Pvaadin.productionMode=true && docker compose up -d --build
+docker compose down
 ```
 
 ## Workflow
