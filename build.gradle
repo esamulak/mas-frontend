@@ -26,6 +26,7 @@ ext {
 dependencies {
 	developmentOnly 'com.vaadin:vaadin-dev'
 	implementation 'com.vaadin:vaadin-spring-boot-starter'
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
 	implementation 'pl.es8it.mas.contract:mas-core-api:1.0.0'
 	implementation 'pl.es8it.mas.contract:mas-diagnostics-api:1.0.0'
 }
