@@ -29,20 +29,13 @@ test/                                         # local testing only, never in the
 
 ## Code style
 
-- One view per class in `pages`, annotated with `@Route`.
-- Use Vaadin components; do not write custom HTML/JS unless required.
-- Do not write comments in code, except `// TODO:`.
-- Do not concatenate strings with `+`.
-- Do not hard-code values that a contract or configuration provides.
 - Prefer the simplest solution that works.
-- Style components with CSS classes defined in `src/main/resources/META-INF/resources/styles.css`; use Aura variables (e.g. `--aura-accent-color`) for colors.
-- Views use `MainLayout` (`@Route(value = ..., layout = MainLayout.class)`).
-- Run the local environment from `docker-compose.yml` on minimal `-alpine` images, each with `mem_limit`, a healthcheck and env vars with defaults.
-- Build the image from the prebuilt production `bootJar` in the root `Dockerfile`.
-- Keep `docker-compose.yml` independent of other projects: point every `*_SERVICE_URL` at the single `mas-backend-mock` service (`nginx:alpine` serving `test/mocks/responses`).
-- Add a contract-compliant `test/mocks/responses/<api path>.json` for every endpoint the frontend uses.
+- No comments, except `// TODO:`.
+- No string concatenation with `+`.
+- No hard-coded values that a contract or configuration provides.
+- Vaadin components only; custom HTML/JS only when required.
 
-## Key commands
+## Commands
 
 ```bash
 ./gradlew build
