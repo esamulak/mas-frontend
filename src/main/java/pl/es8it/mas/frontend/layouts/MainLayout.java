@@ -10,6 +10,7 @@ public class MainLayout extends VerticalLayout implements RouterLayout {
     private static final String APPLICATION_NAME = "Modular Automotive System";
 
     public MainLayout() {
+        setSizeFull();
         setPadding(false);
         setSpacing(false);
         var applicationNameBand = new Header(new H1(APPLICATION_NAME));

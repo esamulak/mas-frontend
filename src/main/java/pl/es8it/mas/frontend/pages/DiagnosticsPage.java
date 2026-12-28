@@ -10,6 +10,7 @@ import com.vaadin.flow.router.Route;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClientResponseException;
 import pl.es8it.mas.contract.core.dto.ErrorResponseDTO;
+import pl.es8it.mas.contract.diagnostics.dto.IgnitionStatusDTO;
 import pl.es8it.mas.frontend.client.DiagnosticsClient;
 import pl.es8it.mas.frontend.layouts.MainLayout;
 
@@ -24,14 +25,20 @@ public class DiagnosticsPage extends VerticalLayout {
 
     public DiagnosticsPage(DiagnosticsClient diagnosticsClient) {
         this.diagnosticsClient = diagnosticsClient;
+        addClassName("diagnostics-page");
+        setSizeFull();
         setAlignItems(Alignment.CENTER);
+        setJustifyContentMode(JustifyContentMode.CENTER);
         add(new H2("Ignition status"), ignitionStatus);
         showIgnition();
     }
 
     private void showIgnition() {
         try {
-            ignitionStatus.setText(diagnosticsClient.getIgnitionStatus().getStatus().getValue());
+            var status = diagnosticsClient.getIgnitionStatus().getStatus();
+            ignitionStatus.setText(status.getValue());
+            ignitionStatus.setClassName("ignition-on", status == IgnitionStatusDTO.ON);
+            ignitionStatus.setClassName("ignition-off", status == IgnitionStatusDTO.OFF);
         } catch (RestClientResponseException exception) {
             showError(exception.getResponseBodyAs(ErrorResponseDTO.class).getErrorMessage());
         } catch (ResourceAccessException exception) {
