@@ -17,6 +17,16 @@ java {
 repositories {
 	mavenLocal()
 	mavenCentral()
+	maven {
+		url = 'https://maven.pkg.github.com/esamulak/mas-contract'
+		credentials {
+			username = System.getenv('GITHUB_ACTOR')
+			password = System.getenv('GITHUB_TOKEN')
+		}
+		content {
+			includeGroup 'pl.es8it.mas.contract'
+		}
+	}
 }
 
 ext {
@@ -27,8 +37,8 @@ dependencies {
 	developmentOnly 'com.vaadin:vaadin-dev'
 	implementation 'com.vaadin:vaadin-spring-boot-starter'
 	implementation 'org.springframework.boot:spring-boot-starter-actuator'
-	implementation 'pl.es8it.mas.contract:mas-core-api:1.0.0'
-	implementation 'pl.es8it.mas.contract:mas-diagnostics-api:1.0.0'
+	implementation 'pl.es8it.mas.contract:mas-core-api:1.0.0-SNAPSHOT'
+	implementation 'pl.es8it.mas.contract:mas-diagnostics-api:1.0.0-SNAPSHOT'
 }
 
 dependencyManagement {
